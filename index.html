@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomaii - Explore. Dream. Discover.</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- HEADER / NAVBAR -->
+    <header class="navbar" id="navbar">
+      <div class="container nav-container">
+        <!-- Logo -->
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
+              <circle cx="20" cy="20" r="18" fill="#F4A236" />
+              <path d="M6 27L15 16L22 24L28 18L35 27C32 33 26 37 20 37C14 37 9 33 6 27Z" fill="#1F4E46" />
+              <path d="M15 16L18 20L15 21L12 20L15 16Z" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="brand-name">Pomaii</span>
+            <span class="brand-tagline">Explore. Dream. Discover.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="nav-links" id="navLinks">
+          <a href="#" class="nav-link active">Home</a>
+          <a href="#" class="nav-link">Destinations</a>
+          <a href="#" class="nav-link">Tours</a>
+          <a href="#" class="nav-link">Travel Guide</a>
+          <a href="#" class="nav-link">Blog</a>
+          <a href="#" class="nav-link">About Us</a>
+        </nav>
+
+        <!-- Action Icons & Hamburger -->
+        <div class="nav-actions">
+          <button class="icon-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <button class="icon-btn wishlist-btn" aria-label="Wishlist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+
+          <!-- Hamburger Toggle Button (Visible on Mobile/Tablet) -->
+          <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-container">
+        <div class="hero-card">
+          <!-- Background Image (Lake Louise / Moraine Lake style matching design) -->
+          <div class="hero-bg">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlp9psAn12CLCn3fuXznIkxuNzIHkK8_C090B-B6yh6A&s=10"
+              alt="Turquoise mountain lake surrounded by pine trees and rocky peaks"
+            />
+            <div class="hero-overlay"></div>
+          </div>
+
+          <!-- Decorative Dot Pattern -->
+          <div class="dot-pattern" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- Hero Text Content -->
+          <div class="hero-content">
+            <span class="hero-subtitle">EXPLORE THE WORLD</span>
+            <h1 class="hero-title">
+              Discover Nature.<br />
+              Find Your Escape.
+            </h1>
+            <p class="hero-description">
+              Breathtaking places, unforgettable experiences, crafted just for you.
+            </p>
+            <a href="#explore" class="btn-primary">
+              <span>Explore Now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Floating Search Bar -->
+          <form class="search-bar" onsubmit="event.preventDefault();">
+            <div class="search-item">
+              <div class="search-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="search-input-group">
+                <label for="destination">Where to?</label>
+                <input type="text" id="destination" placeholder="Any destination" />
+              </div>
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-item">
+              <div class="search-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+              <div class="search-input-group">
+                <label for="checkin">Check in</label>
+                <input type="text" id="checkin" placeholder="Add date" onfocus="(this.type='date')" onblur="(this.type='text')" />
+              </div>
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-item">
+              <div class="search-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+              <div class="search-input-group">
+                <label for="checkout">Check out</label>
+                <input type="text" id="checkout" placeholder="Add date" onfocus="(this.type='date')" onblur="(this.type='text')" />
+              </div>
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-item">
+              <div class="search-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="search-input-group">
+                <label for="travelers">Travelers</label>
+                <select id="travelers">
+                  <option value="2">2 Travelers</option>
+                  <option value="1">1 Traveler</option>
+                  <option value="3">3 Travelers</option>
+                  <option value="4">4+ Travelers</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-search">
+              <span>Search</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES / TRUST BADGES SECTION -->
+    <section class="features">
+      <div class="container">
+        <div class="features-grid">
+          <!-- Card 1 -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            </div>
+            <div class="feature-info">
+              <h3>Handpicked Destinations</h3>
+              <p>Curated places you'll love.</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- POPULAR DESTINATIONS SECTION -->
+    <section class="destinations" id="destinations">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2 class="section-title">Popular Destinations</h2>
+            <!-- Decorative Green Leaf SVG -->
+            <svg class="leaf-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </div>
+
+          <a href="#all-destinations" class="view-all-link">
+            <span>View All Destinations</span>
+            <span class="circle-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <!-- Destinations 4-Card Grid -->
+        <div class="destinations-grid">
+          <!-- Card 1: Banff, Canada -->
+          <article class="dest-card" data-category="adventure nature">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxu_PFZsZEawn15kLeriiS4zVdmzxV9f0HuY4pVRLILQ&s=10"
+              alt="Banff, Canada - Majestic Lakes & Mountains"
+              loading="lazy"
+            />
+            <div class="dest-gradient"></div>
+            <div class="rating-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#F4A236" stroke="#F4A236" stroke-width="1.5">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>4.8</span>
+            </div>
+            <div class="dest-info">
+              <div class="dest-text">
+                <h3>Banff, Canada</h3>
+                <p>Majestic Lakes &amp; Mountains</p>
+              </div>
+              <span class="dest-price">$699</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Maldives -->
+          <article class="dest-card" data-category="beach honeymoon">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR99vqe5mqDE5uc2UJQcb9Q-C-zOcoTDTrbksBuN5zn1A&s=10"
+              alt="Maldives - Tropical Paradise"
+              loading="lazy"
+            />
+            <div class="dest-gradient"></div>
+            <div class="rating-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#F4A236" stroke="#F4A236" stroke-width="1.5">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>4.7</span>
+            </div>
+            <div class="dest-info">
+              <div class="dest-text">
+                <h3>Maldives</h3>
+                <p>Tropical Paradise</p>
+              </div>
+              <span class="dest-price">$899</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Kyoto, Japan -->
+          <article class="dest-card" data-category="culture family">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoe8FubazF0xOAUnzIfO_vfQlCB-GUVcDDsxh-8PDhBw&s=10"
+              alt="Kyoto, Japan - Timeless Culture"
+              loading="lazy"
+            />
+            <div class="dest-gradient"></div>
+            <div class="rating-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#F4A236" stroke="#F4A236" stroke-width="1.5">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>4.9</span>
+            </div>
+            <div class="dest-info">
+              <div class="dest-text">
+                <h3>Kyoto, Japan</h3>
+                <p>Timeless Culture</p>
+              </div>
+              <span class="dest-price">$799</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Iceland -->
+          <article class="dest-card" data-category="adventure nature">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjOGvGI8du29hCNTad0ag89mZckypicEkgCGDyjR7qDg&s=10"
+              alt="Iceland - Land of Fire & Ice"
+              loading="lazy"
+            />
+            <div class="dest-gradient"></div>
+            <div class="rating-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#F4A236" stroke="#F4A236" stroke-width="1.5">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>4.6</span>
+            </div>
+            <div class="dest-info">
+              <div class="dest-text">
+                <h3>Iceland</h3>
+                <p>Land of Fire &amp; Ice</p>
+              </div>
+              <span class="dest-price">$749</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Category Filter Chips (6 Pills) -->
+        <div class="category-list" role="tablist" aria-label="Travel Categories">
+          <button class="category-chip active" type="button">
+            <span class="cat-icon">
+              <!-- Adventure Mountain & Flag SVG -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+              </svg>
+            </span>
+            <span>Adventure</span>
+          </button>
+
+          <button class="category-chip" type="button">
+            <span class="cat-icon">
+              <!-- Beach Palm Tree SVG -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"></path>
+                <path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"></path>
+                <path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35z"></path>
+                <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"></path>
+              </svg>
+            </span>
+            <span>Beach</span>
+          </button>
+
+          <button class="category-chip" type="button">
+            <span class="cat-icon">
+              <!-- Nature Leaf SVG -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+            </span>
+            <span>Nature</span>
+          </button>
+
+          <button class="category-chip" type="button">
+            <span class="cat-icon">
+              <!-- Culture Temple/Museum SVG -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="22" x2="21" y2="22"></line>
+                <line x1="6" y1="18" x2="6" y2="11"></line>
+                <line x1="10" y1="18" x2="10" y2="11"></line>
+                <line x1="14" y1="18" x2="14" y2="11"></line>
+                <line x1="18" y1="18" x2="18" y2="11"></line>
+                <polygon points="12 2 20 7 4 7"></polygon>
+              </svg>
+            </span>
+            <span>Culture</span>
+          </button>
+
+          <button class="category-chip" type="button">
+            <span class="cat-icon">
+              <!-- Honeymoon Heart SVG -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </span>
+            <span>Honeymoon</span>
+          </button>
+
+          <button class="category-chip" type="button">
+            <span class="cat-icon">
+              <!-- Family Users SVG -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </span>
+            <span>Family</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAVEL STORIES & GUIDES BANNER SECTION -->
+    <section class="stories-section" id="blog">
+      <div class="container">
+        <div class="stories-banner">
+          <!-- Decorative Botanical Leaf Accent on Bottom Right -->
+          <svg class="botanical-decor" width="160" height="160" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <path d="M95 118C92 85 75 55 45 35C68 58 80 86 82 118H95Z" fill="#7D9B76" fill-opacity="0.28" />
+    <!-- SPECIAL OFFER CTA BANNER SECTION -->
+    <section class="promo-section" id="tours">
+      <div class="container">
+        <div class="promo-banner">
+          <!-- Left Side: Mountain Lake Image with Soft Diagonal Blend -->
+          <div class="promo-image">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYlK1HgUGRV0jNzzwvkpBx2J9FNrmeenQc9ZviEZVvCw&s=10"
+              alt="Crystal clear mountain lake surrounded by pine forests and rocky peaks"
+              loading="lazy"
+            />
+            <div class="promo-blend"></div>
+          </div>
+
+          <!-- Right Side: Dark Green Content & Decorative Tropical Flower -->
+          <div class="promo-content">
+            <div class="promo-eyebrow">
+              <span>SPECIAL OFFER</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F4A236" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+            </div>
+
+            <h2 class="promo-title">
+              Your Next Adventure<br />
+              Starts Here
+            </h2>
+
+            <p class="promo-desc">
+              Exclusive packages. Flexible bookings.<br />
+              Memories that last a lifetime.
+            </p>
+
+            <a href="#packages" class="btn-primary promo-btn">
+              <span>Discover Packages</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <!-- Decorative Orange Lily / Tropical Flower & Leaves SVG -->
+            <div class="promo-flower" aria-hidden="true">
+              <svg width="190" height="190" viewBox="0 0 200 200" fill="none" xmlns="http://w3.org">
+                <!-- Green Botanical Leaves -->
+                <path d="M145 195C130 155 135 105 168 65C165 110 158 152 155 195H145Z" fill="#3B6E5C" />
+                <path d="M128 195C105 162 82 135 45 125C82 145 108 168 120 195H128Z" fill="#2E594A" />
+                <path d="M165 195C175 165 192 140 200 122V195H165Z" fill="#4B826E" />
+                <!-- Orange Petals -->
+                <g transform="translate(132, 128)">
+                  <path d="M0 -52C14 -32 14 -10 0 0C-14 -10 -14 -32 0 -52Z" fill="#F4922A" />
+                  <path d="M0 52C14 32 14 10 0 0C-14 10 -14 32 0 52Z" fill="#E67A1E" />
+                  <path d="M-52 0C-32 -14 -10 -14 0 0C-10 14 -32 14 -52 0Z" fill="#F6A236" />
+                  <path d="M52 0C32 -14 10 -14 0 0C10 14 32 14 52 0Z" fill="#E67A1E" />
+                  <path d="M-38 -38C-16 -32 -6 -18 0 0C-18 -6 -32 -16 -38 -38Z" fill="#F9B54C" />
+                  <path d="M38 -38C32 -16 18 -6 0 0C6 -18 16 -32 38 -38Z" fill="#F4922A" />
+                  <path d="M-38 38C-32 16 -18 6 0 0C-6 18 -16 32 -38 38Z" fill="#F4922A" />
+                  <path d="M38 38C16 32 6 18 0 0C18 6 32 16 38 38Z" fill="#D96B14" />
+                  <circle cx="0" cy="0" r="8" fill="#5A2808" />
+                  <circle cx="-3" cy="-3" r="2" fill="#FFD166" />
+                  <circle cx="4" cy="-2" r="2" fill="#FFD166" />
+                  <circle cx="0" cy="4" r="2" fill="#FFD166" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS & SOCIAL BAR -->
+    <section class="stats-bar">
+      <div class="container stats-container">
+        <div class="stats-grid">
+          <!-- Stat 1 -->
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m8 3 4 8 5-5 5 15H2L8 3z"></path>
+              </svg>
+            </div>
+            <div class="stat-text">
+              <strong>100+</strong>
+              <span>Destinations</span>
+            </div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div class="stat-text">
+              <strong>50K+</strong>
+              <span>Happy Travelers</span>
+            </div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <div class="stat-text">
+              <strong>4.8 <span class="star-gold">★</span></strong>
+              <span>Average Rating</span>
+            </div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="stat-item">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="stat-text">
+              <strong>24/7</strong>
+              <span>Support</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Follow Us Social Icons -->
+        <div class="follow-us">
+          <span class="follow-label">Follow Us</span>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Twitter / X">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33zM9.75 15.02V8.48L15.5 11.75l-5.75 3.27z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="footer" id="about">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Brand Column -->
+          <div class="footer-brand">
+            <a href="#" class="logo">
+              <div class="logo-icon">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://w3.org">
+                  <circle cx="20" cy="20" r="18" fill="#F4A236" />
+                  <path d="M6 27L15 16L22 24L28 18L35 27C32 33 26 37 20 37C14 37 9 33 6 27Z" fill="#1F4E46" />
+                  <path d="M15 16L18 20L15 21L12 20L15 16Z" fill="#FFFFFF" />
+                </svg>
+              </div>
+              <div class="logo-text">
+                <span class="brand-name">Pomaii</span>
+                <span class="brand-tagline">Explore. Dream. Discover.</span>
+              </div>
+            </a>
+            <p class="footer-about">
+              We bring you closer to the world's most amazing places with unforgettable travel experiences.
+            </p>
+          </div>
+
+          <!-- Company Links -->
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <!-- Support Links -->
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Terms &amp; Conditions</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
